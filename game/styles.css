@@ -1,0 +1,152 @@
+/* Bloomstead — garden interface styles. All colours are drawn from the
+   garden itself: soil browns, leaf greens, sky blues, petal golds. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #2e4a2f;
+  color: #2b2118;
+  overflow: hidden;
+}
+#app {
+  display: grid;
+  grid-template-columns: 210px 1fr 230px;
+  grid-template-rows: 56px 1fr 30px;
+  grid-template-areas:
+    "top top top"
+    "left garden right"
+    "bottom bottom bottom";
+  width: 1280px; height: 800px;
+  margin: 0 auto;
+  background: #f6e8c8;
+}
+#topbar {
+  grid-area: top;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #5d8a4a, #4c7a3d);
+  color: #fff;
+  border-bottom: 3px solid #3a5f2e;
+}
+.brand { font-size: 22px; font-weight: bold; letter-spacing: .5px; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+#seasonStrip { display: flex; gap: 4px; align-items: center; }
+.season-cell {
+  padding: 5px 9px; border-radius: 14px; font-size: 13px; font-weight: bold;
+  background: rgba(255,255,255,.16); color: #e8f3df; opacity: .65; white-space: nowrap;
+}
+.season-cell.active { background: #ffd94d; color: #4a3200; opacity: 1; box-shadow: 0 0 0 2px #fff3b0; }
+#dayBadge {
+  padding: 5px 10px; border-radius: 14px; font-size: 13px; font-weight: bold;
+  background: #fff3b0; color: #4a3200;
+}
+#weatherBadge, #clockBadge {
+  padding: 5px 10px; border-radius: 14px; font-size: 13px; font-weight: bold;
+  background: rgba(255,255,255,.16); white-space: nowrap;
+}
+.stats { margin-left: auto; display: flex; gap: 10px; font-size: 15px; font-weight: bold; }
+.stats span { background: rgba(0,0,0,.22); padding: 5px 10px; border-radius: 14px; white-space: nowrap; }
+
+aside { padding: 10px; overflow-y: auto; background: #efe0b8; }
+#leftPanel { grid-area: left; border-right: 3px solid #c9a86a; }
+#rightPanel { grid-area: right; border-left: 3px solid #c9a86a; }
+aside h2 { font-size: 15px; color: #5a3d1e; border-bottom: 2px solid #c9a86a; padding-bottom: 3px; margin: 6px 0 5px; }
+aside h2:first-child { margin-top: 0; }
+.hint { font-size: 12px; color: #7a5c33; line-height: 1.4; margin-bottom: 5px; }
+
+#seedList { display: flex; flex-direction: column; gap: 6px; }
+.seed-btn {
+  display: flex; align-items: center; gap: 7px; text-align: left;
+  background: #fffaf0; border: 2px solid #c9a86a; border-radius: 10px;
+  padding: 5px 8px; cursor: pointer; font-family: inherit;
+}
+.seed-btn:hover { border-color: #7a9a4a; }
+.seed-btn.selected { border-color: #2f7a1e; background: #e4f3c8; box-shadow: 0 0 0 2px #7a9a4a; }
+.seed-btn.locked { opacity: .55; cursor: not-allowed; }
+.seed-btn .seed-icon { font-size: 20px; line-height: 1; }
+.seed-btn .seed-name { font-weight: bold; font-size: 12px; }
+.seed-btn .seed-meta { font-size: 11px; color: #7a5c33; }
+.seed-btn .seed-price { margin-left: auto; font-weight: bold; font-size: 13px; color: #8a6d1f; }
+.seed-btn .key {
+  background: #5a3d1e; color: #fff; border-radius: 4px; padding: 1px 5px;
+  font-size: 11px; font-weight: bold;
+}
+.tool-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 5px;
+  background: #fffaf0; border: 2px solid #c9a86a; border-radius: 10px;
+  padding: 6px 9px; cursor: pointer; font-family: inherit; font-size: 14px;
+}
+.tool-btn.selected { border-color: #2f7a1e; background: #d9eeb2; box-shadow: 0 0 0 2px #7a9a4a; }
+.tool-btn .key { float: right; background: #5a3d1e; color: #fff; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-weight: bold; }
+#waterMeterWrap {
+  position: relative; height: 22px; background: #d8c49a; border-radius: 11px;
+  overflow: hidden; border: 2px solid #b89b62; margin: 4px 0 8px;
+}
+#waterMeter { height: 100%; width: 100%; background: linear-gradient(90deg, #4aa3df, #2b7fc4); transition: width .25s; }
+#waterMeterLabel { position: absolute; inset: 0; text-align: center; font-size: 12px; font-weight: bold; color: #fff; line-height: 19px; text-shadow: 0 1px 1px rgba(0,0,0,.5); }
+
+.upgrade-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 5px;
+  background: #fffaf0; border: 2px solid #c9a86a; border-radius: 10px;
+  padding: 5px 8px; cursor: pointer; font-family: inherit; font-size: 12px;
+}
+.upgrade-btn:disabled { opacity: .5; cursor: default; }
+.upgrade-btn .up-name { font-weight: bold; font-size: 13px; }
+.upgrade-btn .up-cost { float: right; font-weight: bold; color: #8a6d1f; }
+.upgrade-btn .up-desc { color: #7a5c33; font-size: 11px; line-height: 1.35; }
+
+#gardenWrap { grid-area: garden; position: relative; background: #7fb069; overflow: hidden; }
+#garden { display: block; width: 100%; height: 100%; cursor: crosshair; }
+#toast {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  background: rgba(43,33,24,.88); color: #fff; padding: 8px 16px; border-radius: 18px;
+  font-size: 14px; font-weight: bold; opacity: 0; pointer-events: none; transition: opacity .3s;
+  white-space: nowrap; z-index: 5;
+}
+#toast.show { opacity: 1; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(30, 46, 24, .55); z-index: 10;
+}
+.overlay.hidden { display: none; }
+.panel {
+  background: #fffaf0; border: 4px solid #5d8a4a; border-radius: 18px;
+  padding: 26px 34px; max-width: 560px; text-align: center;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+}
+.panel h1 { font-size: 34px; color: #3a5f2e; margin-bottom: 8px; }
+.panel .tagline { font-size: 15px; line-height: 1.5; color: #5a3d1e; margin-bottom: 14px; }
+.panel .howto { text-align: left; list-style: none; font-size: 14px; line-height: 1.9; color: #4a3520; margin-bottom: 16px; }
+.panel .keys { font-size: 12px; color: #8a6d1f; margin-top: 12px; line-height: 1.5; }
+.big-btn {
+  background: linear-gradient(180deg, #7cb84f, #4c8a2e); color: #fff; border: none;
+  border-radius: 12px; padding: 12px 26px; font-size: 17px; font-weight: bold;
+  cursor: pointer; font-family: inherit; box-shadow: 0 3px 0 #2f5a1c;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.big-btn:active { transform: translateY(2px); box-shadow: none; }
+.big-btn.secondary { background: linear-gradient(180deg, #b09a6a, #8a744a); box-shadow: 0 3px 0 #5f4c2a; margin-left: 8px; }
+#sellAllBtn { width: 100%; padding: 10px; font-size: 15px; margin: 4px 0 8px; }
+
+#harvestList { display: flex; flex-direction: column; gap: 5px; margin-bottom: 6px; }
+.harvest-row {
+  display: flex; align-items: center; gap: 8px; background: #fffaf0;
+  border: 2px solid #c9a86a; border-radius: 9px; padding: 6px 9px; font-size: 13px;
+}
+.harvest-row .h-icon { font-size: 20px; }
+.harvest-row .h-count { margin-left: auto; font-weight: bold; }
+.harvest-row .h-value { color: #8a6d1f; font-weight: bold; }
+.empty-note { font-size: 12px; color: #7a5c33; font-style: italic; }
+
+#questList { list-style: none; font-size: 13px; }
+#questList li { background: #fffaf0; border: 2px solid #c9a86a; border-radius: 9px; padding: 7px 9px; margin-bottom: 6px; line-height: 1.4; }
+#questList li.done { background: #dff0c0; border-color: #4c8a2e; text-decoration: line-through; color: #4a6a2a; }
+#questList li .q-reward { float: right; color: #8a6d1f; font-weight: bold; }
+#logList { list-style: none; font-size: 12px; color: #5a3d1e; line-height: 1.5; }
+#logList li { border-bottom: 1px dashed #c9a86a; padding: 3px 0; }
+
+#bottombar {
+  grid-area: bottom; display: flex; align-items: center; gap: 16px;
+  padding: 0 14px; background: #3a5f2e; color: #d8e8c8; font-size: 12px;
+}
+#fpsLine { margin-left: auto; }

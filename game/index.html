@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloomstead — A Little Garden of Your Own</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🌻 Bloomstead</div>
+    <div id="seasonStrip" aria-label="Season calendar">
+      <div class="season-cell" data-season="Spring">🌱 Spring</div>
+      <div class="season-cell" data-season="Summer">☀️ Summer</div>
+      <div class="season-cell" data-season="Autumn">🍂 Autumn</div>
+      <div class="season-cell" data-season="Winter">❄️ Winter</div>
+      <div id="dayBadge">Day 1</div>
+    </div>
+    <div id="weatherBadge" title="Today's weather">☀️ Sunny</div>
+    <div id="clockBadge">🌤 Morning</div>
+    <div class="stats">
+      <span id="coinStat" title="Coins">🪙 40</span>
+      <span id="xpStat" title="Experience">✦ Lv 1 · 0 XP</span>
+      <span id="waterStat" title="Water in the can">💧 10/10</span>
+    </div>
+  </header>
+
+  <aside id="leftPanel">
+    <h2>Seed Shop</h2>
+    <p class="hint">Click a seed, then click a plot to plant. Keys 1–6 pick a seed.</p>
+    <div id="seedList"></div>
+    <h2>Tools</h2>
+    <div id="toolList">
+      <button class="tool-btn" id="toolWater" title="Watering can (W)">💧 Watering Can <span class="key">W</span></button>
+      <button class="tool-btn" id="toolHand" title="Hand — plant &amp; harvest (Q)">✋ Hand <span class="key">Q</span></button>
+    </div>
+    <div id="waterMeterWrap"><div id="waterMeter"></div><span id="waterMeterLabel">Can: 10 / 10</span></div>
+    <p class="hint">Refill the can at the pond (bottom-right of the garden).</p>
+    <h2>Upgrades</h2>
+    <div id="upgradeList"></div>
+  </aside>
+
+  <main id="gardenWrap">
+    <canvas id="garden" width="860" height="700"></canvas>
+    <div id="toast"></div>
+    <div id="titleScreen" class="overlay">
+      <div class="panel">
+        <h1>🌻 Bloomstead</h1>
+        <p class="tagline">A little garden of your own. Plant, water, harvest —<br>through four seasons of sun, rain and hungry aphids.</p>
+        <ul class="howto">
+          <li>🌱 Pick a seed, click a plot to plant it</li>
+          <li>💧 Water it with the can — crops only grow when watered</li>
+          <li>🌾 Click a glowing crop to harvest, then sell it</li>
+          <li>🐛 Click pests to shoo them away</li>
+          <li>🍂 Seasons change every 7 days — plant what the season loves</li>
+        </ul>
+        <button id="startBtn" class="big-btn">Start Gardening</button>
+        <p class="keys">Keys: 1–6 seeds · W water · Q hand · Space water hovered plot · P pause · M mute · R restart</p>
+      </div>
+    </div>
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="panel">
+        <h1>Paused</h1>
+        <p>Your garden waits patiently.</p>
+        <button id="resumeBtn" class="big-btn">Resume (P)</button>
+        <button id="restartBtn" class="big-btn secondary">Restart (R)</button>
+      </div>
+    </div>
+    <div id="summaryScreen" class="overlay hidden">
+      <div class="panel">
+        <h1>🌻 Season's End</h1>
+        <p id="summaryText"></p>
+        <button id="againBtn" class="big-btn">Keep Gardening</button>
+      </div>
+    </div>
+  </main>
+
+  <aside id="rightPanel">
+    <h2>Harvest Basket</h2>
+    <div id="harvestList"></div>
+    <button id="sellAllBtn" class="big-btn">Sell All Harvest 🪙</button>
+    <h2>Garden Goals</h2>
+    <ul id="questList"></ul>
+    <h2>Garden Log</h2>
+    <ul id="logList"></ul>
+  </aside>
+
+  <footer id="bottombar">
+    <span id="tipLine">Tip: watered crops grow overnight. Rain waters everything for free!</span>
+    <span id="fpsLine"></span>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
